@@ -1,0 +1,4 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>查询暂不可用 · 峡谷战绩</title><link rel="stylesheet" href="/style.css"></head>
+<body><main class="wrap"><div class="notice"><strong>演示数据</strong> · 未接入官方接口，无法查询真实账号。</div><section class="hero"><h1>暂时无法查询</h1><p role="alert">示例数据暂时不可用，请重试。</p><form action="/" method="get" class="search"><label class="sr-only" for="player">玩家昵称</label><input id="player" name="player" maxlength="100" required th:value="${query}"><button type="submit">重试</button></form><p><a href="/">返回示例数据</a></p></section></main></body></html>
