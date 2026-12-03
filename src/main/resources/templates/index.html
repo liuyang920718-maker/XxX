@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>峡谷战绩 · 演示</title><link rel="stylesheet" href="/style.css"></head>
+<body><header class="top"><div class="wrap top-inner"><a class="brand" href="/">◆ 峡谷战绩 <small>DEMO</small></a><span>王者荣耀战绩展示</span></div></header>
+<main class="wrap"><div class="notice"><strong>演示数据</strong> · 本站展示虚构战绩，未接入官方接口，无法查询真实账号。</div>
+<section class="hero"><div class="eyebrow">YOUR BATTLE HISTORY</div><h1>每一场对局，<br><em>都值得回顾。</em></h1><p>搜索示例玩家，重温峡谷中的精彩瞬间。</p>
+<form action="/" method="get" class="search"><label class="sr-only" for="player">玩家昵称</label><input id="player" name="player" maxlength="100" placeholder="输入完整示例昵称" th:value="${query}"><button type="submit">查询战绩 <span>→</span></button></form>
+<div class="examples">试试示例： <a href="/?player=星河旅人">星河旅人</a><a href="/?player=峡谷小队长">峡谷小队长</a></div></section>
+<section class="results" aria-live="polite"><div class="section-title"><div><div class="eyebrow">MATCH RECORDS</div><h2>对局记录</h2></div><span class="muted">仅展示示例数据</span></div>
+<div th:if="${query.isEmpty()}" class="empty"><div class="empty-icon">◇</div><h3>开启你的战绩回顾</h3><p>输入完整示例昵称，或点击上方示例开始查询。</p></div>
+<div th:if="${!query.isEmpty() and matches.isEmpty()}" class="empty"><div class="empty-icon">◇</div><h3>没有找到相关战绩</h3><p>未找到“<span th:text="${query}"></span>”的示例战绩，请检查昵称或尝试上方示例。</p></div>
+<div th:if="${!matches.isEmpty()}"><div class="summary"><div><span>当前玩家</span><strong th:text="${query}"></strong></div><div><span>总场次</span><strong th:text="${matches.size()}"></strong></div><div><span>胜场</span><strong th:text="${wins}"></strong></div><div><span>胜率</span><strong th:text="|${winRate}%|"></strong></div></div>
+<div class="match" th:each="match : ${matches}"><div class="outcome" th:classappend="${match.victory} ? 'win' : 'loss'" th:text="${match.victory} ? '胜利' : '失败'"></div><div class="match-main"><strong th:text="${match.hero}"></strong><span th:text="${match.mode}"></span></div><div class="kda"><strong th:text="|${match.kills} / ${match.deaths} / ${match.assists}|"></strong><span>击杀 / 死亡 / 助攻</span></div><time th:text="${#temporals.format(match.playedAt, 'yyyy-MM-dd HH:mm')}"></time></div></div></section></main>
+<footer>峡谷战绩 · 演示项目 <span>数据仅供展示，与官方无关</span></footer></body></html>
