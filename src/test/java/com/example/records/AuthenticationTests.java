@@ -45,6 +45,18 @@ class AuthenticationTests {
         mvc.perform(get("/")).andExpect(status().is3xxRedirection());
     }
 
+    @Test void failedLoginPreservesOnlyEscapedUsernameOnce() throws Exception {
+        var failure = mvc.perform(post("/login").with(csrf()).param("username", "name\"<test>").param("password", "secret-password"))
+            .andExpect(redirectedUrl("/login?error")).andReturn();
+        MockHttpSession session = (MockHttpSession) failure.getRequest().getSession(false);
+        mvc.perform(get("/login").param("error", "").session(session))
+            .andExpect(status().isOk())
+            .andExpect(content().string(containsString("name&quot;&lt;test&gt;")))
+            .andExpect(content().string(not(containsString("secret-password"))));
+        mvc.perform(get("/login").session(session))
+            .andExpect(content().string(not(containsString("name&quot;&lt;test&gt;"))));
+    }
+
     @Test void validatesFieldsAndRejectsInvalidSession() throws Exception {
         mvc.perform(post("/register").with(csrf()).param("username", "!").param("password", "short").param("confirm", "different"))
             .andExpect(status().isOk()).andExpect(content().string(containsString("账号须为")))

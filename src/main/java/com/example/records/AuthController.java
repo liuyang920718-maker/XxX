@@ -1,5 +1,6 @@
 package com.example.records;
 
+import jakarta.servlet.http.HttpSession;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -15,7 +16,11 @@ public class AuthController {
     private final PasswordEncoder encoder;
     public AuthController(JdbcTemplate jdbc, PasswordEncoder encoder) { this.jdbc = jdbc; this.encoder = encoder; }
 
-    @GetMapping("/login") String login() { return "login"; }
+    @GetMapping("/login") String login(HttpSession session, Model model) {
+        model.addAttribute("username", session.getAttribute("failedUsername"));
+        session.removeAttribute("failedUsername");
+        return "login";
+    }
     @GetMapping("/register") String register() { return "register"; }
 
     @PostMapping("/register")

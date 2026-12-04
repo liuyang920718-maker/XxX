@@ -11,6 +11,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.SimpleUrlAuthenticationFailureHandler;
 
 @Configuration
 public class SecurityConfig {
@@ -26,7 +27,13 @@ public class SecurityConfig {
         http.authorizeHttpRequests(auth -> auth.requestMatchers("/login", "/register", "/style.css", "/search.js", "/auth.js", "/error").permitAll().anyRequest().authenticated())
             .exceptionHandling(errors -> errors.authenticationEntryPoint((request, response, exception) ->
                 response.sendRedirect(request.getContextPath() + (request.getRequestedSessionId() != null && !request.isRequestedSessionIdValid() ? "/login?expired" : "/login"))))
-            .formLogin(form -> form.loginPage("/login").failureUrl("/login?error").defaultSuccessUrl("/", true).permitAll())
+            .formLogin(form -> form.loginPage("/login").failureHandler((request, response, exception) -> {
+                String username = request.getParameter("username");
+                if (username != null) {
+                    request.getSession().setAttribute("failedUsername", username.substring(0, Math.min(username.length(), 32)));
+                }
+                new SimpleUrlAuthenticationFailureHandler("/login?error").onAuthenticationFailure(request, response, exception);
+            }).defaultSuccessUrl("/", true).permitAll())
             .logout(logout -> logout.logoutSuccessUrl("/login?logout").invalidateHttpSession(true).deleteCookies("JSESSIONID"))
             .sessionManagement(session -> session.sessionFixation(fix -> fix.changeSessionId()).invalidSessionUrl("/login?expired"))
             .headers(headers -> headers.cacheControl(Customizer.withDefaults()));
