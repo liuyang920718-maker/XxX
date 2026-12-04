@@ -1,15 +1,34 @@
 <!doctype html>
 <html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>峡谷战绩 · 演示</title><link rel="stylesheet" href="/style.css"></head>
-<body><header class="top"><div class="wrap top-inner"><a class="brand" href="/">◆ 峡谷战绩 <small>DEMO</small></a><div class="account"><span th:title="${accountName}" th:text="|站内账号：${accountName}|"></span><form action="/logout" method="post"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button type="submit" class="logout">退出登录</button></form></div></div></header>
-<main class="wrap"><div class="notice"><strong>示例数据</strong> · 虚构战绩，未接入官方接口。站内账号非官方游戏账号；内存账号和数据重启后丢失。</div>
-<section class="hero"><div class="eyebrow">MATCH HISTORY · 示例数据</div><h1>战绩回顾</h1><p>搜索完整示例昵称，查看概览与逐场记录。</p>
-<form action="/" method="get" class="search"><label class="sr-only" for="player">玩家昵称</label><input id="player" name="player" maxlength="100" required placeholder="输入完整示例昵称" th:value="${query}" aria-describedby="search-error"><button type="reset" class="clear-search">清空</button><button type="submit">查询战绩 <span>→</span></button></form>
-<p id="search-error" role="alert" th:if="${error != null}" th:text="${error}"></p>
-<div class="examples">试试示例： <a href="/?player=星河旅人">星河旅人</a><a href="/?player=峡谷小队长">峡谷小队长</a></div></section>
-<section class="results" aria-live="polite"><div class="section-title"><div><div class="eyebrow">MATCH RECORDS</div><h2>对局记录</h2></div><span class="muted">仅展示示例数据</span></div>
-<div th:if="${query.isEmpty()}" class="empty"><div class="empty-icon">◇</div><h3>开启你的战绩回顾</h3><p>输入完整示例昵称，或点击上方示例开始查询。</p></div>
-<div th:if="${error == null and matches.isEmpty()}" class="empty"><div class="empty-icon">◇</div><h3>没有找到相关战绩</h3><p>未找到“<span th:text="${query}"></span>”的示例战绩，请检查昵称或尝试上方示例。</p></div>
-<div th:if="${!matches.isEmpty()}"><div class="summary"><div><span>当前玩家</span><strong th:text="${query}"></strong></div><div><span>总场次</span><strong th:text="${matches.size()}"></strong></div><div><span>胜场</span><strong th:text="${wins}"></strong></div><div><span>胜率</span><strong th:text="|${winRate}%|"></strong></div></div>
-<div class="match" th:each="match : ${matches}"><div class="outcome" th:classappend="${match.victory} ? 'win' : 'loss'" th:text="${match.victory} ? '胜利' : '失败'"></div><div class="match-main"><strong th:text="${match.hero}"></strong><span th:text="${match.mode}"></span></div><div class="kda"><strong th:text="|${match.kills} / ${match.deaths} / ${match.assists}|"></strong><span>击杀 / 死亡 / 助攻</span></div><time th:text="${#temporals.format(match.playedAt, 'yyyy-MM-dd HH:mm')}"></time></div></div></section></main>
-<footer>峡谷战绩 · 演示项目 <span>数据仅供展示，与官方无关</span></footer><script src="/search.js" defer></script></body></html>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>峡谷战绩 · 玩家数据中心</title><link rel="stylesheet" href="/style.css">
+</head>
+<body class="dashboard-page">
+<header class="top"><div class="wrap top-inner">
+  <a class="brand" href="/"><span class="brand-mark">✦</span><span>峡谷战绩</span><small>PLAYER HUB</small></a>
+  <nav class="main-nav" aria-label="主导航"><a class="active" href="/">战绩总览</a><a href="#records">对局记录</a><a href="#about">关于数据</a></nav>
+  <div class="account"><span class="account-dot"></span><span class="account-name" th:title="${accountName}" th:text="${accountName}"></span><form action="/logout" method="post"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button type="submit" class="logout">退出</button></form></div>
+</div></header>
+<main class="wrap dashboard">
+  <div class="notice"><span class="notice-icon">i</span><span><strong>演示数据模式</strong> 当前展示的是本地示例战绩，站内账号与数据存储在内存数据库中，重启后会重置。</span><a href="#about">了解更多</a></div>
+  <section class="hero-grid">
+    <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> MATCH INSIGHTS · 2024 SEASON</div><h1>每一场对局，<br><em>都值得回看。</em></h1><p>输入召唤师名称，快速查看近期战绩、英雄表现与胜负趋势。</p>
+      <form action="/" method="get" class="search"><label class="sr-only" for="player">玩家昵称</label><div class="search-field"><span>⌕</span><input id="player" name="player" maxlength="100" required placeholder="搜索玩家昵称" th:value="${query}" aria-describedby="search-error"></div><button type="reset" class="clear-search">清空</button><button type="submit">查看战绩 <span>↗</span></button></form>
+      <p id="search-error" class="field-error" role="alert" th:if="${error != null}" th:text="${error}"></p>
+      <div class="examples"><span>热门示例</span><a href="/?player=星河旅人">星河旅人</a><a href="/?player=峡谷小队长">峡谷小队长</a></div>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="crest">✦</div><div class="art-label"><span>LIVE</span><strong>峡谷数据<br>实时洞察</strong></div></div>
+  </section>
+  <section id="records" class="records-section" aria-live="polite">
+    <div class="section-heading"><div><div class="eyebrow">PLAYER PERFORMANCE</div><h2 th:if="${!matches.isEmpty()}" th:text="${query}"></h2><h2 th:if="${matches.isEmpty()}">战绩总览</h2></div><span class="section-meta" th:if="${!matches.isEmpty()}"><span class="green-dot"></span> 最近对局</span></div>
+    <div th:if="${query.isEmpty()}" class="empty-state"><div class="empty-visual">⌁</div><h3>开始探索你的战绩</h3><p>输入玩家昵称，或点击上方示例查看对局表现。</p></div>
+    <div th:if="${error == null and !query.isEmpty() and matches.isEmpty()}" class="empty-state"><div class="empty-visual">⌕</div><h3>没有找到相关战绩</h3><p>暂时没有“<span th:text="${query}"></span>”的示例数据，请检查昵称后重试。</p></div>
+    <div th:if="${!matches.isEmpty()}">
+      <div class="stat-cards"><div class="stat-card"><span class="stat-icon purple">♙</span><div><small>总场次</small><strong th:text="${matches.size()}"></strong></div><span class="trend">近期</span></div><div class="stat-card"><span class="stat-icon green">✓</span><div><small>胜场</small><strong th:text="${wins}"></strong></div><span class="trend up">胜率稳定</span></div><div class="stat-card"><span class="stat-icon gold">✦</span><div><small>胜率</small><strong th:text="|${winRate}%|"></strong></div><span class="trend up">表现不错</span></div><div class="stat-card accent-card"><div><small>数据状态</small><strong>已同步</strong></div><span class="sync-ring">↻</span></div></div>
+      <div class="records-layout"><div class="match-list"><div class="list-heading"><h3>近期对局</h3><span th:text="|${matches.size()} 场记录|"></span></div><div class="match" th:each="match : ${matches}"><div class="outcome" th:classappend="${match.victory} ? 'win' : 'loss'"><span class="outcome-dot"></span><strong th:text="${match.victory} ? '胜利' : '失败'"></strong></div><div class="hero-avatar" th:classappend="${match.victory} ? 'hero-win' : 'hero-loss'">✦</div><div class="match-main"><strong th:text="${match.hero}"></strong><span th:text="${match.mode}"></span></div><div class="kda"><strong th:text="|${match.kills} / ${match.deaths} / ${match.assists}|"></strong><span>K / D / A</span></div><time th:text="${#temporals.format(match.playedAt, 'MM-dd HH:mm')}"></time><span class="match-arrow">›</span></div></div><aside class="insight-card"><div class="insight-top"><span class="eyebrow">QUICK INSIGHT</span><span class="spark">✦</span></div><h3>你的峡谷状态</h3><p>持续记录每一次发挥，找到最适合你的上分节奏。</p><div class="mini-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="chart-labels"><span>最近 7 场</span><strong>保持专注，继续连胜</strong></div></aside></div>
+    </div>
+  </section>
+  <section id="about" class="about-strip"><span class="about-mark">✦</span><div><strong>关于峡谷战绩</strong><p>这是一个用于展示玩家对局信息的演示产品。当前数据为虚构示例，未连接官方游戏账号或官方接口。</p></div></section>
+</main><footer><span>✦ 峡谷战绩</span><span>PLAYER HUB · DEMO</span><span>数据仅供展示，与官方无关</span></footer><script src="/search.js" defer></script>
+</body></html>
