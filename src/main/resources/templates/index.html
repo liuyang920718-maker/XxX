@@ -14,7 +14,7 @@
   <div class="notice"><span class="notice-icon">i</span><span><strong>演示数据模式</strong> 当前展示的是本地示例战绩，站内账号与数据存储在内存数据库中，重启后会重置。</span><a href="#about">了解更多</a></div>
   <section class="hero-grid">
     <div class="hero-copy"><div class="eyebrow"><span class="pulse"></span> MATCH RECORDS · DEMO DATA</div><h1>每一场对局，<br><em>都值得回看。</em></h1><p>输入召唤师名称，查看本地示例中的对局记录与可计算表现。</p><div class="boundary-note"><strong>站内账号 · 示例战绩</strong><span>未接入官方接口，服务重启后数据清空</span></div>
-      <form action="/" method="get" class="search"><label class="sr-only" for="player">玩家昵称</label><div class="search-field"><span>⌕</span><input id="player" name="player" maxlength="100" required placeholder="搜索玩家昵称" th:value="${query}" aria-describedby="search-error"></div><button type="reset" class="clear-search">清空</button><button type="submit">查看战绩 <span>↗</span></button></form>
+      <form action="/" method="get" class="search"><label class="search-label" for="player">玩家昵称</label><div class="search-field"><span aria-hidden="true">⌕</span><input id="player" name="player" maxlength="100" required placeholder="搜索玩家昵称" th:value="${query}" aria-describedby="search-error"></div><button type="reset" class="clear-search">清空</button><button type="submit">查看战绩 <span>↗</span></button></form>
       <p id="search-error" class="field-error" role="alert" th:if="${error != null}" th:text="${error}"></p>
       <div class="examples"><span>热门示例</span><a href="/?player=星河旅人">星河旅人</a><a href="/?player=峡谷小队长">峡谷小队长</a></div>
     </div>
