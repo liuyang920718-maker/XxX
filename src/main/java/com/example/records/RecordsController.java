@@ -19,7 +19,8 @@ public class RecordsController {
     public RecordsController(JdbcTemplate jdbc) { this.jdbc = jdbc; }
 
     @GetMapping("/")
-    public String index(@RequestParam(required = false) String player, Model model) {
+    public String index(@RequestParam(required = false) String player, Model model, java.security.Principal principal) {
+        model.addAttribute("accountName", principal.getName());
         String query = player == null ? "星河旅人" : player.trim();
         String error = query.isEmpty() ? "请输入示例玩家昵称。" :
             query.length() > 100 ? "昵称不能超过 100 个字符。" :

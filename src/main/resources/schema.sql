@@ -9,3 +9,8 @@ CREATE TABLE match_record (
     assists INT NOT NULL,
     played_at TIMESTAMP NOT NULL
 );
+
+CREATE TABLE site_user (
+    username VARCHAR(32) PRIMARY KEY,
+    password_hash VARCHAR(100) NOT NULL
+);

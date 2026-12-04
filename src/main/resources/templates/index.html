@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>峡谷战绩 · 演示</title><link rel="stylesheet" href="/style.css"></head>
-<body><header class="top"><div class="wrap top-inner"><a class="brand" href="/">◆ 峡谷战绩 <small>DEMO</small></a><span>王者荣耀战绩展示</span></div></header>
-<main class="wrap"><div class="notice"><strong>演示数据</strong> · 本站展示虚构战绩，未接入官方接口，无法查询真实账号。</div>
-<section class="hero"><div class="eyebrow">YOUR BATTLE HISTORY</div><h1>每一场对局，<br><em>都值得回顾。</em></h1><p>搜索示例玩家，重温峡谷中的精彩瞬间。</p>
-<form action="/" method="get" class="search"><label class="sr-only" for="player">玩家昵称</label><input id="player" name="player" maxlength="100" required placeholder="输入完整示例昵称" th:value="${query}" aria-describedby="search-error"><button type="submit">查询战绩 <span>→</span></button></form>
+<body><header class="top"><div class="wrap top-inner"><a class="brand" href="/">◆ 峡谷战绩 <small>DEMO</small></a><div class="account"><span th:title="${accountName}" th:text="|站内账号：${accountName}|"></span><form action="/logout" method="post"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button type="submit" class="logout">退出登录</button></form></div></div></header>
+<main class="wrap"><div class="notice"><strong>示例数据</strong> · 虚构战绩，未接入官方接口。站内账号非官方游戏账号；内存账号和数据重启后丢失。</div>
+<section class="hero"><div class="eyebrow">MATCH HISTORY · 示例数据</div><h1>战绩回顾</h1><p>搜索完整示例昵称，查看概览与逐场记录。</p>
+<form action="/" method="get" class="search"><label class="sr-only" for="player">玩家昵称</label><input id="player" name="player" maxlength="100" required placeholder="输入完整示例昵称" th:value="${query}" aria-describedby="search-error"><button type="reset" class="clear-search">清空</button><button type="submit">查询战绩 <span>→</span></button></form>
 <p id="search-error" role="alert" th:if="${error != null}" th:text="${error}"></p>
 <div class="examples">试试示例： <a href="/?player=星河旅人">星河旅人</a><a href="/?player=峡谷小队长">峡谷小队长</a></div></section>
 <section class="results" aria-live="polite"><div class="section-title"><div><div class="eyebrow">MATCH RECORDS</div><h2>对局记录</h2></div><span class="muted">仅展示示例数据</span></div>
